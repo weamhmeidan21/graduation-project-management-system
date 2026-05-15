@@ -1,0 +1,575 @@
+:root {
+    --navy: #0f172a;
+    --navy-2: #1e293b;
+    --blue: #2563eb;
+    --blue-soft: #dbeafe;
+    --teal: #0f766e;
+    --green: #16a34a;
+    --red: #dc3545;
+    --yellow: #facc15;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ===== Sidebar ===== */
+
+.app-sidebar {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0f172a, #1e293b);
+    color: white;
+    padding: 24px 18px;
+    position: sticky;
+    top: 0;
+}
+
+.brand-box {
+    margin-bottom: 28px;
+}
+
+.brand-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 11px 13px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+    transition: 0.2s;
+    font-size: 15px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar-link.logout {
+    margin-top: 20px;
+    color: #fecaca;
+}
+
+/* ===== Main ===== */
+
+.app-main {
+    min-height: 100vh;
+}
+
+.topbar {
+    background: white;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    margin: 4px 0 0;
+}
+
+/* ===== Dashboard Hero ===== */
+
+.dashboard-hero {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8, #0891b2);
+    border-radius: 24px;
+    padding: 34px;
+    color: white;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    margin-bottom: 26px;
+}
+
+.dashboard-hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.dashboard-hero p {
+    color: #dbeafe;
+    margin-bottom: 0;
+}
+
+/* ===== Cards ===== */
+
+.gpms-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding: 24px;
+    height: 100%;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 6px 0;
+}
+
+.stat-label {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* ===== Action Cards ===== */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.action-tile {
+    text-decoration: none;
+    color: var(--text);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    transition: 0.2s;
+    min-height: 125px;
+}
+
+.action-tile:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.10);
+    color: var(--text);
+}
+
+.action-tile i {
+    font-size: 24px;
+    color: var(--blue);
+}
+
+.action-tile h6 {
+    font-weight: 750;
+    margin: 12px 0 5px;
+}
+
+.action-tile p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ===== Status ===== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.progress-soft {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-soft span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+/* ===== Tables Pages Later ===== */
+
+.management-hero {
+    background: linear-gradient(135deg, #0f172a, #2563eb, #0891b2);
+    border-radius: 24px;
+    padding: 34px;
+    color: white;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.table-card {
+    background: white;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border);
+}
+
+.table-dark-header th {
+    background: #111827 !important;
+    color: white !important;
+}
+
+.btn-gpms-primary {
+    background: var(--blue);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 650;
+}
+
+.btn-gpms-primary:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.btn-gpms-outline {
+    border: 1px solid rgba(255,255,255,0.75);
+    color: white;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 650;
+}
+
+.btn-gpms-outline:hover {
+    background: white;
+    color: #0f172a;
+}
+
+@media (max-width: 992px) {
+    .app-sidebar {
+        min-height: auto;
+        position: relative;
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-hero {
+        padding: 24px;
+    }
+}
+/* ===== Management Pages ===== */
+
+.management-wrapper {
+    padding: 28px;
+}
+
+.management-hero {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8, #0891b2);
+    border-radius: 24px;
+    padding: 34px;
+    color: white;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+    margin-bottom: 24px;
+}
+
+.management-hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.management-hero p {
+    color: #dbeafe;
+    margin-bottom: 0;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.table-card {
+    background: white;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+.table-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.count-badge {
+    background: #111827;
+    color: white;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.search-box {
+    max-width: 360px;
+    border-radius: 12px;
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+}
+
+.gpms-table {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.gpms-table table {
+    margin-bottom: 0;
+}
+
+.gpms-table thead th {
+    background: #111827 !important;
+    color: white !important;
+    padding: 14px;
+    font-weight: 700;
+    border: none;
+}
+
+.gpms-table tbody td {
+    padding: 14px;
+    vertical-align: middle;
+    border-color: #e5e7eb;
+}
+
+.gpms-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.btn-edit {
+    background: #facc15;
+    color: #111827;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.btn-edit:hover {
+    background: #eab308;
+    color: #111827;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+    color: white;
+}
+
+.btn-white {
+    background: white;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-white:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.btn-glass {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.btn-glass:hover {
+    background: white;
+    color: #0f172a;
+}
+.project-description-cell {
+    max-width: 300px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.project-status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.status-proposed {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.status-in-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.empty-state {
+    text-align: center;
+    color: #6b7280;
+    padding: 35px;
+}
+/* ===== Better Action Buttons ===== */
+
+.actions-cell {
+    min-width: 150px;
+    white-space: nowrap;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-width: 68px;
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-edit {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.btn-edit:hover {
+    background: #facc15;
+    color: #111827;
+}
+
+.btn-delete {
+    background: #fff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+    color: #fff;
+    border-color: #dc2626;
+}
+
+.btn-delete-form {
+    display: inline;
+    margin: 0;
+}
+
+/* Better table spacing */
+.gpms-table thead th {
+    font-size: 14px;
+}
+
+.gpms-table tbody td {
+    font-size: 14px;
+}
+
+.project-description-cell {
+    max-width: 260px;
+}
+
+/* Make project table more balanced */
+#projectsTable th:nth-child(1),
+#projectsTable td:nth-child(1) {
+    width: 45px;
+}
+
+#projectsTable th:nth-child(4),
+#projectsTable td:nth-child(4) {
+    min-width: 115px;
+}
+
+#projectsTable th:nth-child(8),
+#projectsTable td:nth-child(8) {
+    min-width: 155px;
+}

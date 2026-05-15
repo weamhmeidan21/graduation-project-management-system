@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Proposal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(180deg, #fffaf0 0%, #f8fafc 100%);
+            min-height: 100vh;
+        }
+        .edit-card {
+            max-width: 980px;
+            border: none;
+            border-radius: 22px;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+        }
+        .edit-header {
+            background: linear-gradient(135deg, #7c2d12, #ea580c);
+            color: white;
+            border-radius: 22px 22px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="card edit-card mx-auto">
+            <div class="edit-header p-4">
+                <h1 class="h3 mb-1">Edit Proposal</h1>
+                <p class="mb-0 text-white-50">Update proposal details while keeping project assignment valid.</p>
+            </div>
+
+            <div class="card-body p-4 p-lg-5">
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Title</label>
+                            <input type="text" name="title" class="form-control" value="{{ proposal[1] }}" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Submission Date</label>
+                            <input type="date" name="submission_date" class="form-control" value="{{ proposal[3] }}" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Proposal Status</label>
+                            <select name="proposal_status" class="form-select" required>
+                                <option value="Pending" {% if proposal[4] == "Pending" %}selected{% endif %}>Pending</option>
+                                <option value="Approved" {% if proposal[4] == "Approved" %}selected{% endif %}>Approved</option>
+                                <option value="Rejected" {% if proposal[4] == "Rejected" %}selected{% endif %}>Rejected</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="5">{{ proposal[2] or "" }}</textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Project</label>
+                            <select name="project_id" class="form-select" required>
+                                {% for project in projects %}
+                                <option value="{{ project[0] }}" {% if project[0] == proposal[5] %}selected{% endif %}>
+                                    {{ project[1] }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">The current project remains selectable, plus any project without another proposal.</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                        <a href="/proposals" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

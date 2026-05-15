@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projects | GPMS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='gpms.css') }}">
+
+    <style>
+        .project-description-cell {
+            max-width: 260px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .project-status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .status-proposed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-in-progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .actions-cell {
+            min-width: 155px;
+            white-space: nowrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .btn-delete-form {
+            display: inline;
+            margin: 0;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 34px;
+            min-width: 72px;
+            border-radius: 10px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .btn-edit {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .btn-edit:hover {
+            background: #facc15;
+            color: #111827;
+        }
+
+        .btn-delete {
+            background: #ffffff;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #6b7280;
+            padding: 35px;
+        }
+
+        #projectsTable th:nth-child(1),
+        #projectsTable td:nth-child(1) {
+            width: 45px;
+        }
+
+        #projectsTable th:nth-child(8),
+        #projectsTable td:nth-child(8) {
+            min-width: 155px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-lg-2 col-md-3 app-sidebar">
+            <div class="brand-box">
+                <div class="brand-title">GPMS</div>
+                <div class="brand-subtitle">Graduation Project System</div>
+            </div>
+
+            <a class="sidebar-link" href="/dashboard">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+
+            <a class="sidebar-link" href="/students">
+                <i class="bi bi-people-fill"></i> Students
+            </a>
+
+            <a class="sidebar-link active" href="/projects">
+                <i class="bi bi-folder2-open"></i> Projects
+            </a>
+
+            <a class="sidebar-link" href="/proposals">
+                <i class="bi bi-file-earmark-text"></i> Proposals
+            </a>
+
+            <a class="sidebar-link" href="/submissions">
+                <i class="bi bi-cloud-arrow-up"></i> Submissions
+            </a>
+
+            <a class="sidebar-link" href="/documents">
+                <i class="bi bi-archive"></i> Documents
+            </a>
+
+            <a class="sidebar-link" href="/feedbacks">
+                <i class="bi bi-chat-left-text"></i> Feedbacks
+            </a>
+
+            <a class="sidebar-link" href="/evaluations">
+                <i class="bi bi-bar-chart-fill"></i> Evaluations
+            </a>
+
+            <a class="sidebar-link" href="/presentations">
+                <i class="bi bi-easel"></i> Presentations
+            </a>
+
+            <a class="sidebar-link" href="/deadlines">
+                <i class="bi bi-calendar-event"></i> Deadlines
+            </a>
+
+            <a class="sidebar-link logout" href="/logout">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9 p-0 app-main">
+
+            <div class="topbar">
+                <h2 class="page-title">Projects Management</h2>
+                <p class="page-subtitle">Manage graduation projects, supervisors, groups, and project status.</p>
+            </div>
+
+            <div class="management-wrapper">
+
+                <!-- Hero -->
+                <div class="management-hero">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1>
+                                <i class="bi bi-folder2-open me-2"></i>
+                                Projects Management
+                            </h1>
+                            <p>
+                                Add, edit, review, and organize graduation projects with their assigned supervisors,
+                                groups, start dates, and current status.
+                            </p>
+                        </div>
+
+                        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <div class="hero-actions justify-content-lg-end">
+                                <button type="button" class="btn-white" data-bs-toggle="modal" data-bs-target="#addProjectModal">
+                                    <i class="bi bi-plus-circle me-1"></i>
+                                    Add Project
+                                </button>
+
+                                <a href="/dashboard" class="btn-glass">
+                                    <i class="bi bi-arrow-left me-1"></i>
+                                    Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Card -->
+                <div class="table-card">
+
+                    <div class="table-card-header">
+                        <div>
+                            <h4 class="mb-1">Projects List</h4>
+                            <p class="text-muted mb-0">
+                                Review all project records and keep assignments updated.
+                            </p>
+                        </div>
+
+                        <span class="count-badge">
+                            {{ projects|length }} Projects
+                        </span>
+                    </div>
+
+                    <input type="text" id="projectSearch" class="form-control search-box mb-3"
+                           placeholder="Search by title, status, supervisor, or group...">
+
+                    <div class="table-responsive gpms-table">
+                        <table class="table align-middle" id="projectsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Start Date</th>
+                                    <th>Supervisor</th>
+                                    <th>Group</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for project in projects %}
+                                <tr>
+                                    <td>{{ project[0] }}</td>
+
+                                    <td>
+                                        <strong>{{ project[1] }}</strong>
+                                    </td>
+
+                                    <td class="project-description-cell">
+                                        {{ project[2] or "No description provided." }}
+                                    </td>
+
+                                    <td>
+                                        {% if project[3] == "Proposed" %}
+                                            <span class="project-status-pill status-proposed">{{ project[3] }}</span>
+                                        {% elif project[3] == "In Progress" %}
+                                            <span class="project-status-pill status-in-progress">{{ project[3] }}</span>
+                                        {% elif project[3] == "Completed" %}
+                                            <span class="project-status-pill status-completed">{{ project[3] }}</span>
+                                        {% else %}
+                                            <span class="project-status-pill status-proposed">{{ project[3] }}</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ project[4] }}</td>
+                                    <td>{{ project[5] }}</td>
+                                    <td>{{ project[6] }}</td>
+
+                                    <td class="actions-cell">
+                                        <div class="action-buttons">
+                                            <a href="/edit-project/{{ project[0] }}" class="btn-edit">
+                                                <i class="bi bi-pencil-square me-1"></i>
+                                                Edit
+                                            </a>
+
+                                            <form method="POST" action="/delete-project/{{ project[0] }}" class="btn-delete-form">
+                                                <button type="submit" class="btn-delete"
+                                                        onclick="return confirm('Are you sure you want to delete this project?');">
+                                                    <i class="bi bi-trash3 me-1"></i>
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                {% else %}
+                                <tr>
+                                    <td colspan="8" class="empty-state">
+                                        No projects found yet. Add the first project to get started.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal fade" id="addProjectModal" tabindex="-1" aria-labelledby="addProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 20px; overflow: hidden;">
+
+            <div class="modal-header" style="background: #0f172a; color: white;">
+                <h5 class="modal-title" id="addProjectModalLabel">
+                    <i class="bi bi-folder-plus me-2"></i>
+                    Add New Project
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="POST" action="/projects">
+                <div class="modal-body p-4">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Project Title</label>
+                            <input type="text" name="title" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-select" required>
+                                <option value="">Select Status</option>
+                                <option value="Proposed">Proposed</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" name="start_date" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Supervisor</label>
+                            <select name="supervisor_id" class="form-select" required>
+                                <option value="">Select Supervisor</option>
+                                {% for supervisor in supervisors %}
+                                    <option value="{{ supervisor[0] }}">{{ supervisor[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Group</label>
+                            <select name="group_id" class="form-select" required>
+                                <option value="">Select Group</option>
+                                {% for group in groups %}
+                                    <option value="{{ group[0] }}">{{ group[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="4"
+                                      placeholder="Write a short summary about the project"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer p-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Save Project
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const searchInput = document.getElementById("projectSearch");
+    const tableRows = document.querySelectorAll("#projectsTable tbody tr");
+
+    searchInput.addEventListener("keyup", function () {
+        const value = this.value.toLowerCase();
+
+        tableRows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(value) ? "" : "none";
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
